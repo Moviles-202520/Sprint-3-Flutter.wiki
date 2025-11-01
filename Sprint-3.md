@@ -226,7 +226,7 @@ These features extend the previously defined technical strategies to maximize pe
 ---
 
 ### Eventual Connectivity Enhancements
-**Files: ** `lib/data/repositories/hybrid_news_repository.dart`, `lib/core/local_file_service.dart`  
+**Files:** `lib/data/repositories/hybrid_news_repository.dart`, `lib/core/local_file_service.dart`  
 - Implemented a complete **offline-first** and **eventual synchronization** workflow.  
 - Added automatic background synchronization for **ratings**, **comments**, and **bookmarks** once connectivity is restored.  
 - Integrated a persistent `Connectivity` listener to detect when the device reconnects and trigger the sync logic (`syncPendingData()`).
