@@ -20,7 +20,7 @@ This document outlines the features and technical strategies implemented during 
 
 ##  A. Implemented Features
 
-###  Sprint 2 Features (Maintained by Thomas Bonnet)
+###  Sprint 2 Features (Maintained by Thomas Bonnett)
 
 #### Authentication and User Management
 -  Login with email/password
@@ -58,7 +58,7 @@ This document outlines the features and technical strategies implemented during 
 
 ##  B. Business Questions (BQs)
 
-*Implemented by Felipe Jaimes, with support from Thomas Bonnet on BQ4.*
+*Implemented by Felipe Jaimes, with support from Thomas Bonnett on BQ4.*
 
 ### BQ1: Personal Bias Score vs. Community Averages
 - **Objective:** Compare a user's personal rating bias against the community average to provide self-awareness insights.
@@ -93,7 +93,7 @@ This document outlines the features and technical strategies implemented during 
 - **Strategy:** The app follows a cache-first approach. It first attempts to load data from the local Hive cache. If the cache is empty or stale, and a network connection is available, it fetches fresh data from Supabase and updates the cache. If the network call fails, it gracefully falls back to the (potentially stale) cached data.
 - **Location:** `lib/data/repositories/hybrid_news_repository.dart` (Lines 55-100).
 
-### 2. Connectivity Detection - Thomas Bonnet
+### 2. Connectivity Detection - Thomas Bonnett
 - **Strategy:** Uses the `connectivity_plus` package to check the network state before making any network request. This prevents errors and unnecessary timeouts when the device is offline.
 - **Location:** `lib/data/repositories/hybrid_news_repository.dart` (Line 60).
 
@@ -105,7 +105,7 @@ This document outlines the features and technical strategies implemented during 
 
 ##  D. Local Storage Strategy
 
-### 1. Hive (Key-Value Storage) - Thomas Bonnet
+### 1. Hive (Key-Value Storage) - Thomas Bonnett
 - **Use Case:** Serves as a fast, temporary cache for news lists, comments, and ratings to provide an instant-loading experience.
 - **Advantages:** Extremely fast for read/write operations, simple API, and minimal setup.
 - **Location:** Initialization in `lib/main.dart` (Lines 15-20). Usage in `lib/data/repositories/hybrid_news_repository.dart`.
@@ -144,7 +144,7 @@ This document outlines the features and technical strategies implemented during 
 - **Advantages:** Provides a live, reactive experience without the need for manual polling, making the app more efficient.
 - **Location:** `lib/view_models/analytics_dashboard_viewmodel.dart` (Lines 60-85).
 
-### 4. Timers for Session Management - Thomas Bonnet
+### 4. Timers for Session Management - Thomas Bonnett
 - **Use Case:** A periodic `Timer` runs in the background to update the active user session duration every 30 seconds.
 - **Advantages:** Simple and effective for tracking time-based engagement metrics without complex machinery.
 - **Location:** `lib/core/analytics_service.dart` (Lines 300-315).
@@ -153,7 +153,7 @@ This document outlines the features and technical strategies implemented during 
 
 ##  F. Caching Strategy
 
-### 1. Basic Image Caching (`cached_network_image`) - Thomas Bonnet
+### 1. Basic Image Caching (`cached_network_image`) - Thomas Bonnett
 - **Use Case:** Provides automatic in-memory and on-disk caching for all news images displayed in the feed.
 - **Advantages:** Simple to implement, handles placeholders and error states, and significantly reduces network usage for repeated views.
 - **Location:** `lib/presentation/widgets/cached_news_image.dart` (Lines 15-40).
@@ -184,7 +184,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-##  Architecture (Felipe Jaimes)
+##  Architecture (Felipe Jaimes and Thomas Bonnett)
 
 - **Pattern:** MVVM (Model-View-ViewModel) combined with the Repository Pattern.
 - **Structure:**
@@ -210,11 +210,18 @@ This document outlines the features and technical strategies implemented during 
 - **Database Performance:** Complex SQLite queries execute in <50ms, and Hive read/writes are nearly instant (<10ms).
 
 ---
-## 🧩 Sprint 3 Addendum – Advanced Technical Integrations (by **Thomas Bonnet**)
+## 🧩 Sprint 3 Addendum – Advanced Technical Integrations (by **Thomas Bonnett**)
 
 This addendum documents the additional implementations completed by **Thomas Bonnett** during the final development cycle of Sprint 3.  
 These features extend the previously defined technical strategies to maximize performance, resilience, and alignment with the grading rubric.
 
+---
+### 📘 **Table of Features, Patterns, and Functional Evidence**
+
+| **Feature** | **Description** | **Applied Patterns** | **Main Files** | **Documented Section in `.md`** | **Functional Evidence in App** |
+|--------------|------------------|------------------------|------------------|-----------------------------------|--------------------------------|
+| 📰 **“Save for Later” (Bookmarks) with Deferred Sync** | Allows users to bookmark articles for offline reading. Bookmarks are stored locally in SQLite and, when a session and network are available, they are synced with Supabase. If offline, they remain marked with `pending_sync=1` until reconnection. | - **Local Storage** ✅ (SQLite + Hive)<br>- **Eventual Connectivity** ✅ (Hybrid Repository with auto-sync)<br>- **Caching** (optional for fast reads) ✅ | `lib/data/repositories/hybrid_news_repository.dart`<br>`lib/data/repositories/sqlite_news_repository.dart` | - **💾 Local Storage Improvements**<br>- **🌐 Eventual Connectivity Enhancements**<br>- **🧠 Summary of Today’s Features** | Bookmarked articles remain accessible when offline. When the device reconnects, pending bookmarks automatically sync with Supabase. |
+| 🖼️ **Image Prefetch on Scroll (with LRU / File Cache)** | Automatically prefetches the next set of images in the news feed as the user approaches the bottom of the scroll. Downloads occur in parallel and are stored on disk with an LRU index for optimized loading and storage. | - **Caching** ✅ (LRU + File System Cache)<br>- **Concurrency / Multi-threading** ✅ (Future.wait, parallel tasks)<br>- **Local Storage** ✅ (binary storage on disk)<br>- **Performance Optimization** ✅ | `lib/core/image_cache_service.dart`<br>`lib/presentation/screens/news_feed_screen.dart`<br>`lib/core/cached_image_provider.dart` | - **🧵 Multi-threading & Concurrency**<br>- **⚡ Advanced Caching Strategy**<br>- **🧠 Summary of Today’s Features** | News feed scrolls smoothly with no visible image loading delay. Prefetched images appear instantly even after relaunching the app. |
 ---
 
 ### 🌐 Eventual Connectivity Enhancements
@@ -271,7 +278,7 @@ These features extend the previously defined technical strategies to maximize pe
 
 ---
 
-### 🧠 Summary of Today’s Features
+### 🧠 Summary of New Features
 
 | Strategy | Implementation | Files | Impact |
 |-----------|----------------|--------|---------|
