@@ -219,11 +219,10 @@ These features extend the previously defined technical strategies to maximize pe
 ### **Table of Features and Applied Patterns**
 
 
-| **Feature** | **Description** | **Applied Patterns** | **Main Files** | **Documented Section in `.md`** |
-|--------------|-----------------|----------------------|----------------|---------------------------------|
-|  **“Save for Later” (Bookmarks) with Deferred Sync** | Allows users to bookmark articles for offline reading. Bookmarks are stored locally in SQLite and, when a session and network are available, they are synced with Supabase. If offline, they remain marked with `pending_sync=1` until reconnection. | - **Local Storage**  (SQLite + Hive)<br>- **Eventual Connectivity**  (Hybrid Repository with auto-sync)<br>- **Caching** (optional for fast reads)  | `lib/data/repositories/hybrid_news_repository.dart`<br>`lib/data/repositories/sqlite_news_repository.dart` | - ** Local Storage Improvements**<br>- ** Eventual Connectivity Enhancements**<br>- ** Summary of Today’s Features** |
-|  **Image Prefetch on Scroll (with LRU / File Cache)** | Automatically prefetches the next set of images in the news feed as the user approaches the bottom of the scroll. Downloads occur in parallel and are stored on disk with an LRU index for optimized loading and storage. | - **Caching**  (LRU + File System Cache)<br>- **Concurrency / Multi-threading**  (Future.wait, parallel tasks)<br>- **Local Storage**  (binary storage on disk)<br>- **Performance Optimization**  | `lib/core/image_cache_service.dart`<br>`lib/presentation/screens/news_feed_screen.dart`<br>`lib/core/cached_image_provider.dart` | - ** Multi-threading & Concurrency**<br>- ** Advanced Caching Strategy**<br>- ** Summary of Today’s Features** |
-
+| **Feature** | **Description** | **Applied Patterns** | **Main Files** |
+|--------------|-----------------|----------------------|----------------|
+|  **“Save for Later” (Bookmarks) with Deferred Sync** | Allows users to bookmark articles for offline reading. Bookmarks are stored locally in SQLite and, when a session and network are available, they are synced with Supabase. If offline, they remain marked with `pending_sync=1` until reconnection. | - **Local Storage**  (SQLite + Hive)<br>- **Eventual Connectivity**  (Hybrid Repository with auto-sync)<br>- **Caching** (optional for fast reads)  | `lib/data/repositories/hybrid_news_repository.dart`<br>`lib/data/repositories/sqlite_news_repository.dart` |
+|  **Image Prefetch on Scroll (with LRU / File Cache)** | Automatically prefetches the next set of images in the news feed as the user approaches the bottom of the scroll. Downloads occur in parallel and are stored on disk with an LRU index for optimized loading and storage. | - **Caching**  (LRU + File System Cache)<br>- **Concurrency / Multi-threading**  (Future.wait, parallel tasks)<br>- **Local Storage**  (binary storage on disk)<br>- **Performance Optimization**  | `lib/core/image_cache_service.dart`<br>`lib/presentation/screens/news_feed_screen.dart`<br>`lib/core/cached_image_provider.dart` |
 ---
 
 ### Eventual Connectivity Enhancements
