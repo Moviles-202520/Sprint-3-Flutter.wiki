@@ -306,3 +306,15 @@ These features extend the previously defined technical strategies to maximize pe
 5.  **Run tests:** `flutter test`
 
 ---
+## Ethical Component
+Thomas Bonnet:
+
+https://github.com/user-attachments/assets/8d012369-3842-4b29-8d06-c11bc2ff97a2
+
+
+Felipe Jaimes:
+
+https://github.com/user-attachments/assets/c37e97ec-2e1e-4256-8ed3-b58a41a0a5fa
+
+
+
