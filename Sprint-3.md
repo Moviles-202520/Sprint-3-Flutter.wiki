@@ -56,7 +56,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 📊 B. Business Questions (BQs)
+##  B. Business Questions (BQs)
 
 *Implemented by Felipe Jaimes, with support from Thomas Bonnet on BQ4.*
 
