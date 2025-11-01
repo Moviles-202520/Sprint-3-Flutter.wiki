@@ -1,4 +1,4 @@
-# 📱 Sprint 3 - Punto Neutro App
+#  Sprint 3 - Punto Neutro App
 
 ## General Information
 - **Application:** Punto Neutro
@@ -9,7 +9,7 @@
 
 ---
 
-## 👥 Team Contributions
+##  Team Contributions
 
 This document outlines the features and technical strategies implemented during Sprint 3, with a breakdown of contributions by each team member.
 
@@ -18,9 +18,9 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 📋 A. Implemented Features
+##  A. Implemented Features
 
-### 🎯 Sprint 2 Features (Maintained by Thomas Bonnet)
+###  Sprint 2 Features (Maintained by Thomas Bonnet)
 
 #### Authentication and User Management
 -  Login with email/password
@@ -42,7 +42,7 @@ This document outlines the features and technical strategies implemented during 
 #### Weather Widget
 -  Integrated weather widget with automatic location detection
 
-### 🆕 New Sprint 3 Features (Led by Felipe Jaimes)
+###  New Sprint 3 Features (Led by Felipe Jaimes)
 
 #### Advanced Technical Strategies
 -  **Multi-threading:** Implemented advanced concurrency patterns including Isolates, Futures with explicit handlers, and real-time data Streams.
@@ -51,8 +51,8 @@ This document outlines the features and technical strategies implemented during 
 -  **Eventual Connectivity:** Built a robust offline-first experience using a Hybrid Repository Pattern and an operation queue for pending writes.
 
 #### Analytics & UX
-- ✅ **Analytics Dashboard:** Designed and implemented a dashboard to visualize 5 key Business Questions using complex queries and real-time data.
-- ✅ **UX Improvements:** Enhanced user experience with dynamic brightness control, optimized smooth scrolling, and improved loading/error states.
+-  **Analytics Dashboard:** Designed and implemented a dashboard to visualize 5 key Business Questions using complex queries and real-time data.
+-  **UX Improvements:** Enhanced user experience with dynamic brightness control, optimized smooth scrolling, and improved loading/error states.
 
 ---
 
@@ -87,7 +87,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 🌐 C. Eventual Connectivity Strategy
+##  C. Eventual Connectivity Strategy
 
 ### 1. Hybrid Repository Pattern (Offline-First) - Felipe Jaimes
 - **Strategy:** The app follows a cache-first approach. It first attempts to load data from the local Hive cache. If the cache is empty or stale, and a network connection is available, it fetches fresh data from Supabase and updates the cache. If the network call fails, it gracefully falls back to the (potentially stale) cached data.
@@ -103,7 +103,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 💾 D. Local Storage Strategy
+##  D. Local Storage Strategy
 
 ### 1. Hive (Key-Value Storage) - Thomas Bonnet
 - **Use Case:** Serves as a fast, temporary cache for news lists, comments, and ratings to provide an instant-loading experience.
@@ -127,7 +127,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 🧵 E. Multi-threading Strategy
+##  E. Multi-threading Strategy
 
 ### 1. Futures with Explicit Handlers - Felipe Jaimes
 - **Use Case:** Manages complex asynchronous workflows with multiple dependent steps, including error handling and recovery.
@@ -151,7 +151,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## ⚡ F. Caching Strategy
+##  F. Caching Strategy
 
 ### 1. Basic Image Caching (`cached_network_image`) - Thomas Bonnet
 - **Use Case:** Provides automatic in-memory and on-disk caching for all news images displayed in the feed.
@@ -175,7 +175,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 🧪 Testing (Felipe Jaimes)
+##  Testing (Felipe Jaimes)
 
 - **Strategy:** Unit tests were created for critical services to ensure correctness and prevent regressions.
 - **Focus:** The `ImagePrefetchService` was tested to validate its singleton pattern, hit/miss rate calculation, and statistics reporting.
@@ -184,7 +184,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 📐 Architecture (Felipe Jaimes)
+##  Architecture (Felipe Jaimes)
 
 - **Pattern:** MVVM (Model-View-ViewModel) combined with the Repository Pattern.
 - **Structure:**
@@ -195,7 +195,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 🎨 Design & UX (Felipe Jaimes)
+##  Design & UX (Felipe Jaimes)
 
 - **Theme:** Minimalist dark theme with a focus on content readability.
 - **Animations:** Implemented subtle animations for a polished feel, including fade-ins for images and a scaling animation for the rating card.
@@ -203,7 +203,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 📈 Performance Metrics
+##  Performance Metrics
 
 - **Cache Performance:** Achieved an average hit rate of ~75%, reducing network usage by ~60%.
 - **Prefetch Effectiveness:** Resulted in a >90% rate of smooth scrolling without image loading delays.
@@ -211,7 +211,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-## 🚀 Setup Instructions
+##  Setup Instructions
 
 1.  **Clone repository:** `git clone <repo-url>`
 2.  **Install dependencies:** `flutter pub get`
