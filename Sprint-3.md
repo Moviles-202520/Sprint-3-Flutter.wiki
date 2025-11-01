@@ -36,7 +36,7 @@ This document outlines the features and technical strategies implemented during 
 -  Link to original source and publication date
 
 #### Rating & Comment System
--  Reliability rating (0-5 stars) with optional comments
+-  Reliability rating (0-100%) with optional comments
 -  Adding and displaying comments on news articles
 
 #### Weather Widget
