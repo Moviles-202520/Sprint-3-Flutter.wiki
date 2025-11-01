@@ -195,7 +195,7 @@ This document outlines the features and technical strategies implemented during 
 
 ---
 
-##  Design & UX (Felipe Jaimes)
+##  Design & UX
 
 - **Theme:** Minimalist dark theme with a focus on content readability.
 - **Animations:** Implemented subtle animations for a polished feel, including fade-ins for images and a scaling animation for the rating card.
@@ -210,22 +210,22 @@ This document outlines the features and technical strategies implemented during 
 - **Database Performance:** Complex SQLite queries execute in <50ms, and Hive read/writes are nearly instant (<10ms).
 
 ---
-## 🧩 Sprint 3 Addendum – Advanced Technical Integrations (by **Thomas Bonnett**)
+## Sprint 3 Addendum – Advanced Technical Integrations (by **Thomas Bonnett**)
 
 This addendum documents the additional implementations completed by **Thomas Bonnett** during the final development cycle of Sprint 3.  
 These features extend the previously defined technical strategies to maximize performance, resilience, and alignment with the grading rubric.
 
 ---
-### 📘 **Table of Features, Patterns, and Functional Evidence**
+### **Table of Features, Patterns, and Functional Evidence**
 
 | **Feature** | **Description** | **Applied Patterns** | **Main Files** | **Documented Section in `.md`** | **Functional Evidence in App** |
 |--------------|------------------|------------------------|------------------|-----------------------------------|--------------------------------|
-| 📰 **“Save for Later” (Bookmarks) with Deferred Sync** | Allows users to bookmark articles for offline reading. Bookmarks are stored locally in SQLite and, when a session and network are available, they are synced with Supabase. If offline, they remain marked with `pending_sync=1` until reconnection. | - **Local Storage** ✅ (SQLite + Hive)<br>- **Eventual Connectivity** ✅ (Hybrid Repository with auto-sync)<br>- **Caching** (optional for fast reads) ✅ | `lib/data/repositories/hybrid_news_repository.dart`<br>`lib/data/repositories/sqlite_news_repository.dart` | - **💾 Local Storage Improvements**<br>- **🌐 Eventual Connectivity Enhancements**<br>- **🧠 Summary of Today’s Features** | Bookmarked articles remain accessible when offline. When the device reconnects, pending bookmarks automatically sync with Supabase. |
-| 🖼️ **Image Prefetch on Scroll (with LRU / File Cache)** | Automatically prefetches the next set of images in the news feed as the user approaches the bottom of the scroll. Downloads occur in parallel and are stored on disk with an LRU index for optimized loading and storage. | - **Caching** ✅ (LRU + File System Cache)<br>- **Concurrency / Multi-threading** ✅ (Future.wait, parallel tasks)<br>- **Local Storage** ✅ (binary storage on disk)<br>- **Performance Optimization** ✅ | `lib/core/image_cache_service.dart`<br>`lib/presentation/screens/news_feed_screen.dart`<br>`lib/core/cached_image_provider.dart` | - **🧵 Multi-threading & Concurrency**<br>- **⚡ Advanced Caching Strategy**<br>- **🧠 Summary of Today’s Features** | News feed scrolls smoothly with no visible image loading delay. Prefetched images appear instantly even after relaunching the app. |
+|  **“Save for Later” (Bookmarks) with Deferred Sync** | Allows users to bookmark articles for offline reading. Bookmarks are stored locally in SQLite and, when a session and network are available, they are synced with Supabase. If offline, they remain marked with `pending_sync=1` until reconnection. | - **Local Storage**  (SQLite + Hive)<br>- **Eventual Connectivity**  (Hybrid Repository with auto-sync)<br>- **Caching** (optional for fast reads)  | `lib/data/repositories/hybrid_news_repository.dart`<br>`lib/data/repositories/sqlite_news_repository.dart` | - ** Local Storage Improvements**<br>- ** Eventual Connectivity Enhancements**<br>- ** Summary of Today’s Features** | Bookmarked articles remain accessible when offline. When the device reconnects, pending bookmarks automatically sync with Supabase. |
+|  **Image Prefetch on Scroll (with LRU / File Cache)** | Automatically prefetches the next set of images in the news feed as the user approaches the bottom of the scroll. Downloads occur in parallel and are stored on disk with an LRU index for optimized loading and storage. | - **Caching**  (LRU + File System Cache)<br>- **Concurrency / Multi-threading**  (Future.wait, parallel tasks)<br>- **Local Storage**  (binary storage on disk)<br>- **Performance Optimization**  | `lib/core/image_cache_service.dart`<br>`lib/presentation/screens/news_feed_screen.dart`<br>`lib/core/cached_image_provider.dart` | - **🧵 Multi-threading & Concurrency**<br>- ** Advanced Caching Strategy**<br>- ** Summary of Today’s Features** | News feed scrolls smoothly with no visible image loading delay. Prefetched images appear instantly even after relaunching the app. |
 ---
 
-### 🌐 Eventual Connectivity Enhancements
-**Files:** `lib/data/repositories/hybrid_news_repository.dart`, `lib/core/local_file_service.dart`  
+### Eventual Connectivity Enhancements
+**Files: ** `lib/data/repositories/hybrid_news_repository.dart`, `lib/core/local_file_service.dart`  
 - Implemented a complete **offline-first** and **eventual synchronization** workflow.  
 - Added automatic background synchronization for **ratings**, **comments**, and **bookmarks** once connectivity is restored.  
 - Integrated a persistent `Connectivity` listener to detect when the device reconnects and trigger the sync logic (`syncPendingData()`).
@@ -236,7 +236,7 @@ These features extend the previously defined technical strategies to maximize pe
 
 ---
 
-### 💾 Local Storage Improvements
+###  Local Storage Improvements
 **Files:** `lib/core/local_file_service.dart`, `lib/core/image_cache_service.dart`  
 - Implemented a new helper method `getCacheFile()` inside `LocalFileService` to allow direct access to binary image files from disk.  
 - Unified all local storage layers:
@@ -250,7 +250,7 @@ These features extend the previously defined technical strategies to maximize pe
 
 ---
 
-### 🧵 Multi-threading & Concurrency
+### Multi-threading & Concurrency
 **Files:** `lib/core/image_cache_service.dart`, `lib/view_models/news_feed_viewmodel.dart`, `lib/presentation/screens/news_feed_screen.dart`  
 - Developed a **concurrent image prefetch system** to download upcoming images before they appear on screen.  
 - Implemented **parallel HTTP requests** using `Future.wait()` with a configurable concurrency limit (default: 4).  
@@ -262,7 +262,7 @@ These features extend the previously defined technical strategies to maximize pe
 
 ---
 
-### ⚡ Advanced Caching Strategy
+###  Advanced Caching Strategy
 **Files:** `lib/core/image_cache_service.dart`, `lib/core/cached_image_provider.dart`, `lib/presentation/widgets/cached_image.dart`  
 - Introduced a **manual LRU (Least Recently Used) caching mechanism** for image files stored on disk.  
 - Created a persistent Hive index (`image_cache_index`) that tracks `{url, last_accessed, size}` for every cached image.  
@@ -278,7 +278,7 @@ These features extend the previously defined technical strategies to maximize pe
 
 ---
 
-### 🧠 Summary of New Features
+###  Summary of New Features
 
 | Strategy | Implementation | Files | Impact |
 |-----------|----------------|--------|---------|
@@ -289,7 +289,7 @@ These features extend the previously defined technical strategies to maximize pe
 
 ---
 
-### ✅ Outcomes
+###  Outcomes
 - Achieved a **fully integrated offline-first architecture** with automatic synchronization.  
 - Improved **feed performance** through parallel prefetching and caching.  
 - Delivered a more **robust and scalable local storage system** leveraging Hive, SQLite, and the file system concurrently.  
